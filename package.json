@@ -1,0 +1,25 @@
+{
+  "name": "i-am-das",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Learn German articles with patterns, pictures and a race",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname localhost",
+    "dev:phone": "next dev",
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "build": "next build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

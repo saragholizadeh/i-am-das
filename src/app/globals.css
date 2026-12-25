@@ -1,0 +1,711 @@
+/* The look: German street signs. The noun is a yellow town sign, the articles are road signs. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Article colours, the same idea as in many German course books. */
+  --der: #005b8c;
+  --die: #c1121c;
+  --das: #007a4b;
+
+  --town: #f6c800;
+  --black: #14191f;
+  --road: #e6eaed;
+  --card: #ffffff;
+  --ink: #18212a;
+  --soft: #51606c;
+  --line: #c3ccd3;
+
+  /* "DIN" is the letter style of German road signs. Many devices have it. */
+  --sign-font: 'DIN Alternate', 'Bahnschrift', 'D-DIN', 'Barlow', 'Roboto', system-ui, sans-serif;
+
+  /* Shapes: der = square, die = stop sign, das = arrow. */
+  --shape-der: inset(0 round 0.22em);
+  --shape-die: polygon(26% 0, 74% 0, 100% 28%, 100% 72%, 74% 100%, 26% 100%, 0 72%, 0 28%);
+  --shape-das: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --road: #1b2228;
+    --card: #28323b;
+    --ink: #eef2f5;
+    --soft: #b0bbc5;
+    --line: #46535f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--road);
+  color: var(--ink);
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 36rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.25rem;
+  display: flex;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+ol {
+  padding-left: 1.4rem;
+}
+
+button {
+  /* No zoom when you tap fast. */
+  touch-action: manipulation;
+}
+
+h1,
+h2 {
+  font-family: var(--sign-font);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.screen,
+.setup {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.back {
+  align-self: flex-start;
+  padding: 0.25rem 0;
+  color: var(--soft);
+  text-underline-offset: 0.2em;
+}
+
+/* Article signs */
+
+.sign {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.7em;
+  padding: 0.2em 0.55em;
+  background: var(--color);
+  clip-path: var(--shape);
+  color: #fff;
+  font: 700 0.95rem/1.3 var(--sign-font);
+}
+
+.sign-der {
+  --color: var(--der);
+  --shape: var(--shape-der);
+}
+
+.sign-die {
+  --color: var(--die);
+  --shape: var(--shape-die);
+}
+
+.sign-das {
+  --color: var(--das);
+  --shape: var(--shape-das);
+  padding-right: 0.95em;
+}
+
+/* The big signs have a white line inside, like real road signs. */
+.answer .sign::before,
+.answer .sign::after,
+.hero .sign::before,
+.hero .sign::after,
+.name .sign::before,
+.name .sign::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  background: #fff;
+  clip-path: var(--shape);
+}
+
+.answer .sign::after,
+.hero .sign::after,
+.name .sign::after {
+  inset: 7px;
+  background: var(--color);
+}
+
+/* Home */
+
+/* The name of the app: the words "I am" and the sign for das. */
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 2.25rem;
+}
+
+.name .sign {
+  padding-block: 0.25em;
+  font-size: 0.85em;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.hero-part {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.hero .sign {
+  padding-block: 0.35em;
+  font-size: 1.6rem;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+}
+
+.intro {
+  font-size: 1.125rem;
+}
+
+/* The menu is a signpost: yellow direction signs on a grey post. */
+.signpost {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding-block: 0.75rem;
+}
+
+.signpost::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto -1.25rem 2.25rem;
+  width: 0.9rem;
+  background: linear-gradient(90deg, #7c8892, #b5bfc7 45%, #7c8892);
+}
+
+.direction {
+  --shape: polygon(0 0, calc(100% - 1.9rem) 0, 100% 50%, calc(100% - 1.9rem) 100%, 0 100%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  padding: 0.85rem 2.75rem 0.85rem 1.25rem;
+  background: var(--town);
+  clip-path: var(--shape);
+  color: var(--black);
+  text-decoration: none;
+}
+
+.direction::before,
+.direction::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 6px 4px 4px;
+  background: var(--black);
+  clip-path: var(--shape);
+}
+
+.direction::after {
+  inset: 6px 10px 6px 6px;
+  background: var(--town);
+}
+
+.direction:hover::after,
+.direction:focus-visible::after {
+  background: #fff;
+}
+
+.direction strong {
+  font: 700 1.375rem/1.2 var(--sign-font);
+}
+
+/* The noun: a yellow town sign */
+
+.town {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 1.1rem 0.75rem 0.9rem;
+  border: 3px solid var(--black);
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0 5px var(--town);
+  margin: 5px;
+  background: var(--town);
+  color: var(--black);
+  text-align: center;
+
+  /* Use the free space, so the noun is easy to see. */
+  flex: 1 0 auto;
+  align-content: center;
+  max-height: 15rem;
+}
+
+/* Some fonts have black and white emojis. We want the colour ones. */
+.town-emoji,
+.drawing text {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+.town-emoji {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.town-noun {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.1em 0.35em;
+  font: 700 clamp(1.7rem, 8.5vw, 2.6rem)/1.15 var(--sign-font);
+}
+
+.town-noun .sign {
+  font-size: 0.62em;
+}
+
+.town-meaning {
+  font-size: 1.0625rem;
+}
+
+mark {
+  background: none;
+  color: inherit;
+  /* The short form does not work on iPhones. */
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.14em;
+}
+
+/* Answers */
+
+/* Buttons go to the bottom, near the thumb. */
+.answer-area,
+.actions,
+.choices {
+  margin-top: auto;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.answer {
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.answer .sign {
+  height: 5rem;
+  padding: 0;
+  font-size: 1.7rem;
+}
+
+.answer .sign-das {
+  padding-right: 0.5em;
+}
+
+.answer:enabled:hover .sign {
+  filter: brightness(1.15);
+}
+
+.answer:enabled:active .sign {
+  transform: scale(0.95);
+}
+
+.answer:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.answer .drawing {
+  max-width: 5.5rem;
+  margin: 0 auto;
+}
+
+/* The keys are only for computers. A phone has no mouse and no keys. */
+.keys {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+
+/* Buttons are white plates with a black line, like the small signs under road signs. */
+.plate {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--black);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 3px #fff;
+  background: #fff;
+  color: var(--black);
+  font: 700 1.1875rem/1.3 var(--sign-font);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.plate:hover {
+  background: #eef1f3;
+}
+
+.plate:focus-visible {
+  outline-offset: 5px;
+}
+
+/* Lists */
+
+.word-list {
+  display: grid;
+  background: var(--card);
+  border-radius: 0.6rem;
+}
+
+.word-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.word-line + .word-line {
+  border-top: 1px solid var(--line);
+}
+
+.word-noun {
+  font: 700 1.1875rem/1.3 var(--sign-font);
+}
+
+.word-meaning {
+  margin-left: auto;
+  color: var(--soft);
+}
+
+.word-why {
+  flex-basis: 100%;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* The last word gets its own line, above the long word. */
+.base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--soft);
+}
+
+.word-line .base {
+  flex-basis: 100%;
+}
+
+.pattern-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pattern-list a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.pattern-list a:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.pattern-signs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.pattern-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 700 1.1875rem/1.3 var(--sign-font);
+}
+
+.equals {
+  color: var(--soft);
+}
+
+.note {
+  color: var(--soft);
+}
+
+/* Endings like "-keit" stay on one line. */
+.ending {
+  white-space: nowrap;
+}
+
+/* Pattern card */
+
+h1 .pattern-sign {
+  font-size: 1.75rem;
+}
+
+h1 .pattern-sign .sign {
+  font-size: 1.35rem;
+}
+
+.rule {
+  font-size: 1.125rem;
+}
+
+.trust {
+  color: var(--soft);
+}
+
+.step,
+.hint {
+  color: var(--soft);
+}
+
+.score {
+  font: 700 1.75rem/1.25 var(--sign-font);
+}
+
+/* After an answer */
+
+.feedback {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--card);
+}
+
+.feedback .drawing {
+  max-width: 15rem;
+  margin: 0 auto;
+}
+
+/* Find the pattern */
+
+.choices {
+  padding: 3px;
+}
+
+.choice {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--black);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 3px #fff;
+  background: #fff;
+  color: var(--black);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: #eef1f3;
+}
+
+.choice:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.found {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--card);
+}
+
+/* Pictures */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.figures li {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.35rem;
+}
+
+.picture {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem 1rem;
+  border-radius: 0.6rem;
+  color: var(--black);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.picture .drawing {
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.picture-der {
+  background: #d5e8f3;
+}
+
+.picture-die {
+  background: #fadcdd;
+}
+
+.picture-das {
+  background: #d3eee0;
+}
+
+/* Race */
+
+label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+input {
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+
+.race-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.clock,
+.race-score {
+  font: 700 2rem/1 var(--sign-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A long name ends with "...", so the numbers have enough room. */
+.race-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  height: 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.1s linear;
+}
+
+.race-note {
+  min-height: 3.2rem;
+  text-align: center;
+}
+
+/* On a big screen the buttons stay close to the words. */
+@media (min-width: 48rem) {
+  main {
+    padding-top: 7vh;
+    align-items: flex-start;
+  }
+
+  .screen {
+    min-height: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer .sign {
+    transition: transform 0.08s;
+  }
+
+  .is-wrong {
+    animation: shake 0.3s;
+  }
+
+  @keyframes shake {
+    25% {
+      transform: translateX(-6px);
+    }
+    75% {
+      transform: translateX(6px);
+    }
+  }
+}
