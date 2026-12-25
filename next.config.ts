@@ -16,7 +16,7 @@ const config: NextConfig = {
   allowedDevOrigins: myAddresses,
   // Hide the small Next.js button. On a phone it is on top of the "der" button.
   devIndicators: false,
-  // Do not make an AGENTS.md file. Our notes for AI tools are in CLAUDE.md.
+  // Do not make an AGENTS.md file. The notes for AI tools are in CLAUDE.md.
   agentRules: false,
   experimental: { agentUpgrade: false },
 };

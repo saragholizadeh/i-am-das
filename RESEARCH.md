@@ -34,7 +34,7 @@ Not found: the results of Opdenhoff 2009 (Granada) and Kraiss 2014. The full pap
 - Sperber also makes silly words from endings: "die Heitungkeitei", "die Schaftionitätik", "der Iglingorismus".
 - Momente uses blue = der, green = das, red = die. Use the same colours.
 
-## Our own rule test
+## The rule test for this app
 759 nouns from both Momente A1 word lists. People and time words were sorted by hand.
 
 | Rule | Words | Right |

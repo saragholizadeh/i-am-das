@@ -7,8 +7,8 @@ learn der, die, das with patterns, unrelated pictures and a 60-second race
 
 It works on phones and computers. No login. It sends nothing to the internet: your best scores stay in your browser.
 
-**This is just the beginning.** We have plans to make it better and more dynamic, with a database or something.
-(It's **die** Datenbank. We had to look it up.)
+**This is just the beginning.** I have plans to make it better and more dynamic, with a database or something.
+(It's **die** Datenbank, of course.)
 
 ## What can you do?
 
@@ -50,8 +50,8 @@ It does not know if the article is right, so please check it in a dictionary.
 
 ## Thanks
 
-The idea with the lion, the ballerina and the airplane is from Horst Sperber. The stories and drawings here are our own.
-Why we chose these ways to learn: see [RESEARCH.md](RESEARCH.md).
+The idea with the lion, the ballerina and the airplane is from Horst Sperber. The stories and drawings here are new.
+Why I chose these ways to learn: see [RESEARCH.md](RESEARCH.md).
 
 ## License
 

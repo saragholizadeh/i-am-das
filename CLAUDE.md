@@ -15,12 +15,13 @@ An app that teaches the German articles (der / die / das) with their rules, plus
 - F: find the pattern yourself. The owner wants "things that are also coming from a pattern".
 - H: 60-second race.
 - NOT chosen: C, D, E, G, I (see RESEARCH.md). Do not add them without asking.
+- The owner builds this alone. In public texts write "I", not "we".
 - The owner decides. Show ideas and small choices first, do not decide big things alone.
 
 ## Name and bio (25 Dec 2026)
 - Name: **I am das**. It is the owner's own idea. In addresses, package.json and the folder name: `i-am-das`.
   The joke: "I am an it", like das Mädchen. It is also right in German: the noun is "das Ich" (the I, the self).
-  Names we did not take: mixed words (Daspair), sad words (Hopeless), other worlds (Potato, Cutlery, Yeti).
+  Names not taken: mixed words (Daspair), sad words (Hopeless), other worlds (Potato, Cutlery, Yeti).
 - Bio on GitHub, in the owner's words: "Each goddamn German noun has a gender, and I have to remember all of them.
   So I made this: learn der, die, das with patterns, unrelated pictures and a 60-second race."
 - The owner wrote the first text in the README and added the picture `image.png`. Do not change them back.
@@ -38,7 +39,7 @@ An app that teaches the German articles (der / die / das) with their rules, plus
 - Must work on phone and computer.
 - Not sure yet: web page, browser plugin or Android APK, and where to host it.
 
-## How we build it
+## How it is built
 - A web app: Next.js (React) with TypeScript. The owner chose both.
 - The build makes plain files ("static export"). Why: it needs no server, so GitHub Pages can host it later.
 - Version 1 has no login, no AI and no database.
@@ -46,8 +47,8 @@ An app that teaches the German articles (der / die / das) with their rules, plus
   Nothing is decided yet, so ask first. The README only says this in one line. The owner does not want a roadmap there.
   GitHub Pages can only host plain files. A database needs another place with a server.
 - The code is public on GitHub. Later: GitHub Pages and an icon on the phone (PWA). Ask first.
-- Do not copy the Momente word list (copyright). We write our own A1 list.
-- github.com/gambolputty/german-nouns is only used to check the articles. We do not copy it.
+- Do not copy the Momente word list (copyright). The app has its own A1 list.
+- github.com/gambolputty/german-nouns is only used to check the articles. Do not copy it.
 - Colours like in Momente: blue = der, green = das, red = die.
 - Licence: MIT. Do not change the text in `LICENSE`, so GitHub recognises it. The funny short version is in the README.
 

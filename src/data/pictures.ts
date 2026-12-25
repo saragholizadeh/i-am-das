@@ -1,6 +1,6 @@
 import type { Article, Picture, Word } from '../types.ts';
 
-// Each article has one figure. The idea is from Horst Sperber, the stories here are our own.
+// Each article has one figure. The idea is from Horst Sperber, the stories here are new.
 export const FIGURES: Record<Article, string> = { der: 'lion', die: 'ballerina', das: 'airplane' };
 
 // Words that do not follow a pattern. You remember them with a crazy picture.
