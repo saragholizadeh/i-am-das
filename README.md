@@ -49,3 +49,10 @@ It does not know if the article is right, so please check it in a dictionary.
 
 The idea with the lion, the ballerina and the airplane is from Horst Sperber. The stories and drawings here are our own.
 Why we chose these ways to learn: see [RESEARCH.md](RESEARCH.md).
+
+## License
+
+MIT. Yes, even the license has a gender: **die** Lizenz.
+
+If this helps you learn the articles, just do it (better). Copy it, change it, sell it, I don't care.
+Only keep my name in the [LICENSE](LICENSE) file, so the nouns know who to blame.

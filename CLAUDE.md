@@ -46,7 +46,7 @@ An app that teaches the German articles (der / die / das) with their rules, plus
 - Do not copy the Momente word list (copyright). We write our own A1 list.
 - github.com/gambolputty/german-nouns is only used to check the articles. We do not copy it.
 - Colours like in Momente: blue = der, green = das, red = die.
-- Licence: not chosen yet. Without a licence other people may look at the code, but they may not use it.
+- Licence: MIT. Do not change the text in `LICENSE`, so GitHub recognises it. The funny short version is in the README.
 
 ## Similar projects
 - wetterkrank/dasbot (Telegram bot, spaced repetition), digitapex/DerDieDas (Android), alexpovel/derdiedas (web game).
