@@ -41,7 +41,10 @@ An app that teaches the German articles (der / die / das) with their rules, plus
 ## How we build it
 - A web app: Next.js (React) with TypeScript. The owner chose both.
 - The build makes plain files ("static export"). Why: it needs no server, so GitHub Pages can host it later.
-- No login, no AI, no database.
+- Version 1 has no login, no AI and no database.
+- The owner's plan (25 Dec 2026): this is just the beginning. Later the app should be better and more dynamic, "with some db or something".
+  Nothing is decided yet, so ask first. The README only says this in one line. The owner does not want a roadmap there.
+  GitHub Pages can only host plain files. A database needs another place with a server.
 - The code is public on GitHub. Later: GitHub Pages and an icon on the phone (PWA). Ask first.
 - Do not copy the Momente word list (copyright). We write our own A1 list.
 - github.com/gambolputty/german-nouns is only used to check the articles. We do not copy it.

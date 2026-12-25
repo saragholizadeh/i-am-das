@@ -7,6 +7,9 @@ learn der, die, das with patterns, unrelated pictures and a 60-second race
 
 It works on phones and computers. No login. It sends nothing to the internet: your best scores stay in your browser.
 
+**This is just the beginning.** We have plans to make it better and more dynamic, with a database or something.
+(It's **die** Datenbank. We had to look it up.)
+
 ## What can you do?
 
 - **Learn the patterns:** 11 cards with a rule, like "-ung = die", and the words that break it.
