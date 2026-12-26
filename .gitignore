@@ -4,3 +4,5 @@ out
 next-env.d.ts
 *.tsbuildinfo
 CLAUDE.local.md
+test-results
+playwright-report

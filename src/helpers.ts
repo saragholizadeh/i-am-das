@@ -8,11 +8,14 @@ export function shuffle<T>(list: readonly T[]): T[] {
   return mixed;
 }
 
+// All GitHub Pages of one person share the same storage. So every key starts with the name of the app.
+const APP = 'i-am-das:';
+
 // Save small things in the browser of this device, for example the best scores.
 // Some browsers block this in private mode. Then the app still works, it just forgets.
 export function save(key: string, value: unknown): void {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(APP + key, JSON.stringify(value));
   } catch {
     // Nothing to do: saving is not possible here.
   }
@@ -20,7 +23,7 @@ export function save(key: string, value: unknown): void {
 
 export function load<T>(key: string, fallback: T): T {
   try {
-    const text = localStorage.getItem(key);
+    const text = localStorage.getItem(APP + key);
     return text ? (JSON.parse(text) as T) : fallback;
   } catch {
     return fallback;

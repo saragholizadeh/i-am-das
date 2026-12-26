@@ -13,6 +13,8 @@ const config: NextConfig = {
   output: 'export',
   // Every page gets its own folder, like race/index.html. This works on every web host.
   trailingSlash: true,
+  // On GitHub Pages the app lives in a subfolder: /i-am-das. On your computer this is empty.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
   allowedDevOrigins: myAddresses,
   // Hide the small Next.js button. On a phone it is on top of the "der" button.
   devIndicators: false,
