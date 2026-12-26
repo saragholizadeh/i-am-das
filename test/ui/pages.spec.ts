@@ -19,7 +19,9 @@ test('the signs on the home page lead to every part of the app', async ({ page }
 const SCREENS = [
   { name: 'a small phone', width: 320, height: 568 },
   { name: 'a phone', width: 390, height: 780 },
+  { name: 'a phone on its side', width: 844, height: 390 },
   { name: 'a computer', width: 1280, height: 800 },
+  { name: 'a very big screen', width: 1920, height: 1080 },
 ];
 
 for (const { name, width, height } of SCREENS) {
@@ -32,3 +34,14 @@ for (const { name, width, height } of SCREENS) {
     }
   });
 }
+
+test('nothing moves when animations are turned off on the device', async ({ page }) => {
+  const animations = () => page.evaluate(() => document.getAnimations().length);
+  await page.goto('');
+  expect(await animations()).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of PAGES) {
+    await page.goto(path);
+    expect(await animations(), path || 'home').toBe(0);
+  }
+});

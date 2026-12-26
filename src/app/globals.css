@@ -16,8 +16,8 @@
   --soft: #51606c;
   --line: #c3ccd3;
 
-  /* "DIN" is the letter style of German road signs. Many devices have it. */
-  --sign-font: 'DIN Alternate', 'Bahnschrift', 'D-DIN', 'Barlow', 'Roboto', system-ui, sans-serif;
+  /* The font for signs and titles, see layout.tsx. */
+  --sign-font: var(--barlow), system-ui, sans-serif;
 
   /* Shapes: der = square, die = stop sign, das = arrow. */
   --shape-der: inset(0 round 0.22em);
@@ -47,11 +47,9 @@ body {
 }
 
 main {
-  max-width: 36rem;
   min-height: 100dvh;
-  margin: 0 auto;
-  padding: 1rem 1rem 1.25rem;
   display: flex;
+  flex-direction: column;
 }
 
 h1,
@@ -104,6 +102,13 @@ h2 {
   gap: 1rem;
 }
 
+.screen {
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.25rem;
+}
+
 .back {
   align-self: flex-start;
   padding: 0.25rem 0;
@@ -145,56 +150,23 @@ h2 {
 /* The big signs have a white line inside, like real road signs. */
 .answer .sign::before,
 .answer .sign::after,
-.hero .sign::before,
-.hero .sign::after,
-.name .sign::before,
-.name .sign::after {
+.street .sign::before,
+.street .sign::after {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 4px;
+  inset: 0.13em;
   background: #fff;
   clip-path: var(--shape);
 }
 
 .answer .sign::after,
-.hero .sign::after,
-.name .sign::after {
-  inset: 7px;
+.street .sign::after {
+  inset: 0.22em;
   background: var(--color);
 }
 
 /* Home */
-
-/* The name of the app: the words "I am" and the sign for das. */
-.name {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  font-size: 2.25rem;
-}
-
-.name .sign {
-  padding-block: 0.25em;
-  font-size: 0.85em;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  align-items: end;
-}
-
-.hero-part {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.hero .sign {
-  padding-block: 0.35em;
-  font-size: 1.6rem;
-}
 
 .drawing {
   display: block;
@@ -202,20 +174,36 @@ h2 {
 }
 
 .intro {
-  font-size: 1.125rem;
+  font: 500 clamp(1.0625rem, 4.9vw, 1.25rem)/1.35 var(--sign-font);
+}
+
+/* On a phone the second sentence starts on a new line. */
+.intro span {
+  display: block;
+  color: var(--soft);
+}
+
+.home {
+  gap: 0.5rem;
+  padding-top: 0.6rem;
 }
 
 /* The menu is a signpost: yellow direction signs on a grey post. */
 .signpost {
   position: relative;
+  isolation: isolate;
+  flex: 1;
   display: grid;
+  align-content: start;
   gap: 0.6rem;
   padding-block: 0.75rem;
 }
 
-.signpost::before {
+.signpost::before,
+.signpost::after {
   content: '';
   position: absolute;
+  z-index: -1;
   inset: 0 auto -1.25rem 2.25rem;
   width: 0.9rem;
   background: linear-gradient(90deg, #7c8892, #b5bfc7 45%, #7c8892);
@@ -226,7 +214,7 @@ h2 {
   position: relative;
   isolation: isolate;
   display: grid;
-  padding: 0.85rem 2.75rem 0.85rem 1.25rem;
+  padding: 0.65rem 2.75rem 0.7rem 1.25rem;
   background: var(--town);
   clip-path: var(--shape);
   color: var(--black);
@@ -254,7 +242,11 @@ h2 {
 }
 
 .direction strong {
-  font: 700 1.375rem/1.2 var(--sign-font);
+  font: 700 1.5rem/1.15 var(--sign-font);
+}
+
+.direction span {
+  font: 500 1.0625rem/1.3 var(--sign-font);
 }
 
 /* The noun: a yellow town sign */
@@ -681,13 +673,35 @@ input {
 
 /* On a big screen the buttons stay close to the words. */
 @media (min-width: 48rem) {
-  main {
+  .screen {
+    flex: 0 1 auto;
+    min-height: 34rem;
     padding-top: 7vh;
-    align-items: flex-start;
   }
 
-  .screen {
-    min-height: 34rem;
+  .home {
+    flex: 1;
+    max-width: 60rem;
+    min-height: 0;
+    padding-top: 1rem;
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .intro span {
+    display: inline;
+  }
+
+  /* Two posts with two signs. */
+  .signpost {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .signpost::after {
+    left: calc(50% + 3.25rem);
   }
 }
 

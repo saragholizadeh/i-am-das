@@ -55,6 +55,7 @@ It does not know if the article is right, so please check it in a dictionary.
 ## Thanks
 
 The idea with the lion, the ballerina and the airplane is from Horst Sperber. The stories and drawings here are new.
+The letters on the signs are [Barlow](https://github.com/jpt/barlow), a free font that looks like road signs.
 Why I chose these ways to learn: see [RESEARCH.md](RESEARCH.md).
 
 ## License

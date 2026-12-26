@@ -1,0 +1,489 @@
+/* The street on the home page. By day in light mode, at night in dark mode. */
+
+.street {
+  /* One street unit. A phone shows 410 units.
+     On a big screen the street grows, but there is always room for the signs below it. */
+  --u: max(min(100vw / 410, 72vh / 400, 1.12px), 100vw / 1600, min((100vh - 18.5rem) / 400, 100vw / 950));
+
+  --night: 0;
+  --sky-top: #6cbce6;
+  --sky-low: #fdeed8;
+  --sun: #ff9d8a;
+  --hills-far: #c3dbe3;
+  --hills-near: #a5c6d1;
+  --pavement: #d9dddf;
+  --kerb: #b4bdc3;
+  --asphalt: #66727c;
+  --glass: #bfe3f2;
+  --glass-dark: #a3cfe3;
+  --frame: #ffffff;
+  --room: #22303a;
+  --awning: #ffffff;
+  --leaves: #2d86b8;
+  --leaves-light: #6db4da;
+
+  position: relative;
+  height: calc(400 * var(--u));
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 66%);
+}
+
+.home-der {
+  --wall: #dcebf5;
+  --beam: #005b8c;
+  --tiles: #00456b;
+}
+
+.home-die {
+  --wall: #fce4e1;
+  --beam: #c1121c;
+  --tiles: #930d15;
+}
+
+.home-das {
+  --wall: #dcf2e6;
+  --beam: #007a4b;
+  --tiles: #005c38;
+}
+
+.shop {
+  --wall: #fdf4e3;
+  --beam: #8b6f55;
+  --tiles: #75604e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .street {
+    --night: 1;
+    --sky-top: #0a1530;
+    --sky-low: #3d4f80;
+    --sun: #cfe4f7;
+    --hills-far: #33446f;
+    --hills-near: #26355a;
+    --pavement: #3a444e;
+    --kerb: #56636f;
+    --asphalt: #262e36;
+    --glass: #ffd873;
+    --glass-dark: #33465c;
+    --frame: #1c2733;
+    --room: #ffcf5c;
+    --awning: #c9ced6;
+    --leaves: #1d5479;
+    --leaves-light: #2d6d98;
+  }
+
+  .home-der {
+    --wall: #3d7196;
+    --beam: #0d3854;
+    --tiles: #0a2c43;
+  }
+
+  .home-die {
+    --wall: #a1474c;
+    --beam: #55131a;
+    --tiles: #410d13;
+  }
+
+  .home-das {
+    --wall: #35805d;
+    --beam: #0a4029;
+    --tiles: #08301f;
+  }
+
+  .shop {
+    --wall: #6b6a78;
+    --beam: #33313d;
+    --tiles: #282733;
+  }
+}
+
+.only-night {
+  opacity: var(--night);
+}
+
+/* The drawing of the houses, always with its middle in the middle of the screen. */
+.street-drawing {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 800 * var(--u));
+  width: calc(1600 * var(--u));
+  height: calc(400 * var(--u));
+}
+
+.place {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(50% + var(--x) * var(--u));
+  width: calc(var(--width) * var(--u));
+}
+
+.place svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.sun {
+  fill: var(--sun);
+}
+
+.sun-halo {
+  fill: var(--sun);
+  opacity: 0.3;
+}
+
+.moon-spots {
+  fill: #a9c8e4;
+}
+
+.cloud {
+  fill: #fff;
+  opacity: calc(0.9 - var(--night) * 0.75);
+}
+
+.hills-far {
+  fill: var(--hills-far);
+}
+
+.hills-near {
+  fill: var(--hills-near);
+}
+
+/* Houses */
+
+.wall {
+  fill: var(--wall);
+}
+
+.shade {
+  fill: #000;
+  opacity: 0.16;
+}
+
+.beams {
+  fill: none;
+  stroke: var(--beam);
+  stroke-width: 5;
+}
+
+.wood {
+  fill: var(--beam);
+}
+
+.tiles {
+  fill: var(--tiles);
+}
+
+.tile-lines {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-dasharray: 9 3;
+  opacity: 0.2;
+}
+
+.roof-edge {
+  fill: none;
+  stroke: var(--tiles);
+  stroke-width: 11;
+}
+
+.glass {
+  fill: var(--glass);
+}
+
+.glass-dark {
+  fill: var(--glass-dark);
+}
+
+.shine {
+  fill: #fff;
+  opacity: 0.3;
+}
+
+.frame {
+  fill: none;
+  stroke: var(--frame);
+  stroke-width: 2.5;
+}
+
+.room {
+  fill: var(--room);
+}
+
+.stripes {
+  stroke: var(--town);
+  stroke-width: 6;
+  stroke-dasharray: 9 9;
+}
+
+.street-text {
+  fill: #fff;
+  font-family: var(--sign-font);
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Things on the street */
+
+.trunk {
+  fill: #6b5342;
+  stroke: #6b5342;
+  stroke-width: 2.5;
+}
+
+.leaves {
+  fill: var(--leaves);
+}
+
+.leaves-light {
+  fill: var(--leaves-light);
+}
+
+.lamp-post {
+  fill: none;
+  stroke: #930d15;
+  stroke-width: 4;
+}
+
+.lamp-light {
+  fill: #ffe9b0;
+}
+
+.lamp-hat {
+  fill: var(--die);
+}
+
+.pavement {
+  fill: var(--pavement);
+}
+
+/* The pavement on our side. The page goes on in the same colour. */
+.this-side {
+  fill: var(--road);
+}
+
+.kerb {
+  fill: var(--kerb);
+}
+
+.asphalt {
+  fill: var(--asphalt);
+}
+
+.rails,
+.lane {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0.35;
+}
+
+.lane {
+  stroke-width: 2.5;
+  stroke-dasharray: 26 20;
+  opacity: 0.5;
+}
+
+.car-glass {
+  fill: var(--glass);
+}
+
+.car-shade {
+  fill: #000;
+  opacity: 0.22;
+}
+
+.car-line {
+  fill: none;
+  stroke: #2b3640;
+  stroke-width: 2;
+}
+
+.toes {
+  stroke: #8a5a1c;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* The signs on the three homes */
+
+.house-sign {
+  width: auto;
+  transform: translate(-50%, -50%);
+  font-size: calc(25 * var(--u));
+}
+
+.house-sign .sign {
+  min-width: 3em;
+  padding-block: 0.12em;
+  font-size: 1em;
+}
+
+/* The airplane with the name of the app */
+
+.flight {
+  position: absolute;
+  top: calc(3 * var(--u));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  font-size: calc(37 * var(--u));
+  transform: translateX(-50%);
+}
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.32em 0.4em 0.32em 0.8em;
+  color: var(--black);
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+/* The cloth behind the words. */
+.banner svg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.banner .sign {
+  padding-block: 0.12em;
+  font-size: 0.9em;
+}
+
+.rope {
+  width: 0.8em;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.flight .drawing {
+  width: 3.3em;
+}
+
+/* Everything moves a little. People who turned off animations on their device see a still picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .flight {
+    animation: float 3s ease-in-out infinite alternate;
+  }
+
+  .banner {
+    transform-origin: right;
+    animation: wave 1.6s ease-in-out infinite alternate;
+  }
+
+  .ballerina-place {
+    transform-origin: 46% 100%;
+    animation: turn 7s ease-in-out infinite;
+  }
+
+  .lion-place {
+    transform-origin: 50% 60%;
+    animation: look 6s ease-in-out infinite alternate;
+  }
+
+  .cloud {
+    animation: drift 30s ease-in-out infinite alternate;
+  }
+
+  /* The delays are smaller than 0, so the bus and the car are already on their way when the page opens. */
+  .drive {
+    animation: drive-right 18s linear -6.5s infinite;
+  }
+
+  .car {
+    animation-delay: -14.5s;
+  }
+
+  .tram {
+    animation: drive-left 23s linear -3s infinite;
+  }
+
+  @keyframes float {
+    from {
+      transform: translate(-50%, 0);
+    }
+    to {
+      transform: translate(-50%, calc(7 * var(--u)));
+    }
+  }
+
+  @keyframes wave {
+    from {
+      transform: skewY(-1.2deg);
+    }
+    to {
+      transform: skewY(1.6deg);
+    }
+  }
+
+  /* She dances, then she turns two times. */
+  @keyframes turn {
+    0%,
+    30%,
+    60% {
+      transform: none;
+    }
+    15%,
+    45% {
+      transform: translateY(-4%) rotate(3deg);
+    }
+    67%,
+    82% {
+      transform: scaleX(-1);
+    }
+    75%,
+    90%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes look {
+    0%,
+    20% {
+      transform: rotate(-6deg);
+    }
+    45%,
+    60% {
+      transform: translateY(3%);
+    }
+    85%,
+    100% {
+      transform: rotate(6deg);
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateX(calc(60 * var(--u)));
+    }
+  }
+
+  /* From one side of the screen to the other. --x is the place without animation. */
+  @keyframes drive-right {
+    from {
+      transform: translateX(calc(-50vw - (var(--x) + var(--width) + 90) * var(--u)));
+    }
+    to {
+      transform: translateX(calc(50vw - (var(--x) - 10) * var(--u)));
+    }
+  }
+
+  @keyframes drive-left {
+    from {
+      transform: translateX(calc(50vw - (var(--x) - 90) * var(--u)));
+    }
+    to {
+      transform: translateX(calc(-50vw - (var(--x) + var(--width) + 10) * var(--u)));
+    }
+  }
+}

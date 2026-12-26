@@ -2,7 +2,7 @@
 
 Status (26 Dec 2026): version 1 is online: https://saragholizadeh.github.io/i-am-das/
 The code: https://github.com/saragholizadeh/i-am-das
-Version 2 is in work, step 1 of 4 is done.
+Version 2 is in work: step 1 is done. Step 2a (the home page) is ready, the owner looks at it.
 
 This file is public: no personal names and no private folders here.
 Private notes are in `CLAUDE.local.md` (git ignores it). Read that file too, if it is there.
@@ -39,6 +39,10 @@ An app that teaches the German articles (der / die / das) with their rules, plus
 ## Small choices by Claude (the owner can change them)
 - The app text is in simple English.
 - The look: German street signs. Every article has a colour AND a shape, because some people cannot see red and green.
+- The street on the home page: everything has the colour of its article (der Bus is blue, die Laterne is red, das Auto is green).
+  Keep this for new things. Wood, stone and clouds can have other colours. Check every new word on the street in a dictionary.
+- The three homes show der, die and das. The airplane pulls the name "I am das". On a big screen there are also 8 shops.
+- The second sentence on the home page: "Here every article has its own colour."
 - 11 patterns, 149 words. Learning order: people, die, das, der, last word.
 - Find the pattern: 6 rounds. Pictures: 5 at a time. Pattern quiz: 5 or 6 words, usually 2 of them with another article.
 - Race: a mistake costs 1.6 seconds. Two players take turns on one device and get different words.
@@ -51,6 +55,8 @@ An app that teaches the German articles (der / die / das) with their rules, plus
 
 ## How it is built
 - A web app: Next.js (React) with TypeScript. The owner chose both.
+- All drawings are SVG in the code: `Drawings.tsx` (the three figures), `Street.tsx` and `Houses.tsx`. They move only with CSS.
+- The font for signs and titles is Barlow, the files are in `src/fonts/`.
 - The build makes plain files ("static export"). Why: it needs no server, so GitHub Pages can host it.
 - Version 1 has no login, no AI and no database.
 - The owner's plan (25 Dec 2026): this is just the beginning. Later the app should be better and more dynamic, "with some db or something".
